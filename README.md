@@ -56,5 +56,3 @@ For non-deterministic agents, this gives you signal where boolean testing gives 
 ![Claude](https://img.shields.io/badge/Claude_Haiku-D4A574?style=flat)
 
 ---
-
-*cintia@corraldata.com*
