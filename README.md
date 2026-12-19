@@ -1,58 +1,32 @@
-# Hi, I'm Cíntia 👋
+# Cíntia Panizzi
 
-**QA Engineer** thinking about what quality means when the system under test is an AI agent.
+**QA Engineer at [CorralData](https://github.com/CorralData) · AI agent evaluation and release quality**
 
-I work at [CorralData](https://github.com/CorralData) — a platform that turns company data into insights using AI. My job is making sure the AI actually works.
+I test analytics software that answers questions and takes actions. My favourite test starts with a plausible answer and asks what would prove it wrong.
 
----
+## One question, three ways to fail
 
-## What I'm thinking about
+> “Which region grew fastest last quarter? Send the answer to my team.”
 
-Boolean testing breaks when you're testing non-deterministic systems.
+| What I check | A failure a fluent answer can hide |
+| --- | --- |
+| Meaning | The agent ranks regions by total revenue instead of growth rate. |
+| Access | The calculation includes a region the requester cannot see. |
+| Action | The preview names the right team, but the agent sends to a wider audience. |
 
-A chatbot can answer the same question three different ways and all three can be correct — or all three can be subtly wrong in ways a keyword check will never catch. I've been building a framework around **satisfaction scoring**: weighted criteria evaluation where pass/fail is a derived output of a threshold, not a gut call.
+I use a small dataset where the revenue leader and the growth leader are different. Then I change the user's permissions and run the same question again. For delivery, I check the recipients recorded by a test inbox.
 
-```typescript
-const score = new SatisfactionScore(0.8)         // 80% threshold
-  .check('Response is not empty',         3, response.length > 0)
-  .check('Meets minimum length',          2, response.length >= minimum)
-  .check('No forbidden phrases',          3, !hasForbiddenContent)
-  .check('LLM judge: semantically valid', 2, judgeResult.satisfied);
+A good writing score can never compensate for a permission failure.
 
-// Score: 75.0% ❌  →  tells you *which* criterion failed and by how much
-// Score: 85.0% ✅  →  passed, with a diagnostic breakdown for the record
-```
+## How I make a release decision
 
-For non-deterministic agents, this gives you signal where boolean testing gives you noise.
+1. **Identify the build.** Record the revision, environment, user role and feature flags behind the result.
+2. **Challenge the check.** Introduce a known failure in a controlled fixture and make sure the test catches it.
+3. **Reuse evidence carefully.** Rerun the affected checks when a dependency changes. Widen the regression suite when the impact is unclear.
+4. **Verify the way back.** When testing a feature flag, measure how long the application takes to return to its original behaviour.
 
----
+## Current work
 
-## What I build
+I’m exploring how to select fewer regression tests without missing a release blocker, and how to separate hard safety checks from graded evaluations of answer quality.
 
-**[ai-satisfaction-testing](https://github.com/cinpaan/ai-satisfaction-testing)** — open-source framework for weighted satisfaction scoring + LLM-as-judge evaluation for AI agents. Built with Playwright + TypeScript + Claude Haiku.
-
-**[CorralData QA Suite](https://github.com/CorralData/corraldata-qa)** *(private)* — 165+ E2E scenarios covering AI features, dashboard interactions, filters, SQL editor, widget CRUD. Includes a holdout set of AskCorral scenarios kept outside the product codebase to prevent reward hacking.
-
----
-
-## Concepts I care about
-
-**Holdout sets** — scenarios that live outside the codebase. Devs don't touch them. If the thing being tested can see its own test suite, it can be optimized to pass without actually solving the problem.
-
-**LLM-as-judge** — using a language model to semantically evaluate whether an agent response actually satisfies the intent of a query. Keyword matching can't catch "right length, wrong time period."
-
-**Satisfaction over pass/fail** — a test that scores 60% is not the same as one that scores 20%. Trends over time reveal regression before total failure.
-
-**[Software Factory](https://factory.strongdm.ai) thinking** — specs + scenarios driving validation, feedback loops that compound correctness instead of errors.
-
----
-
-## Stack
-
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=github-actions&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude_Haiku-D4A574?style=flat)
-
----
+**Tools I use** · Playwright · TypeScript · Node.js · SQL · GitHub Actions
